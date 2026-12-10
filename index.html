@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE OG LAKSHAYDEEP !! | NEON RACER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game-container">
+
+    <header id="hud">
+      <h1>THE OG LAKSHAYDEEP !!</h1>
+      <p class="creator">MADE BY THE OG LAKSHAYDEEP</p>
+      <p class="tagline">Dodge Traffic. FARM THE AURA.</p>
+
+      <div class="stats">
+
+        <div class="stat-card speed-card">
+          <span class="stat-label">SPEED</span>
+          <b><span id="speed">0</span><small> KM/H</small></b>
+        </div>
+
+        <div class="stat-card score-card">
+          <span class="stat-label">SCORE</span>
+          <b id="score">0</b>
+        </div>
+
+        <div class="stat-card nitro-card">
+          <span class="stat-label">NITRO</span>
+          <b><span id="nitro">100</span>%</b>
+          <div class="nitro-track">
+            <div id="nitro-fill"></div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <div id="menu">
+      <p class="menu-tag">WELCOME TO THE RACE</p>
+      <h2 id="message">NEON RACER</h2>
+      <p class="menu-description">
+        Dodge traffic. Rule the road.
+      </p>
+
+      <button id="start">START RACE</button>
+
+      <p class="instructions">
+        ← → / A-D : STEER<br>
+        ↑ / W : ACCELERATE<br>
+        ↓ / S : BRAKE<br>
+        SPACE : NITRO BOOST
+      </p>
+    </div>
+
+    <div id="boost-label">NITRO BOOST</div>
+
+  </div>
+
+  <!-- Load Three.js BEFORE game JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
