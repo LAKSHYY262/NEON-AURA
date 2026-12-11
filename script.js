@@ -525,77 +525,118 @@ window.addEventListener("resize", () => {
   );
 });
 
+
+// =====================================
+// NEON-AURA MUSIC SYSTEM
+// =====================================
+
 const tracks = [
-  { name: "CEO - Cheema Y", file: "CEO - Cheema Y.mp3" },
-  { name: "Chaar Botal Vodka", file: "Chaar Botal Vodka - Yo Yo Honey Singh.mp3" },
-  { name: "Legend - Sidhu Moose Wala", file: "Legend - Sidhu Moose Wala.mp3" },
-  { name: "Trump", file: "Trump.mp3" },
-  { name: "Tutor - Cheema Y", file: "Tutor - Cheema Y.mp3" }
+  {
+    name: "CEO - Cheema Y",
+    file: "CEO - Cheema Y.mp3"
+  },
+  {
+    name: "Chaar Botal Vodka",
+    file: "Chaar Botal Vodka - Yo Yo Honey Singh.mp3"
+  },
+  {
+    name: "Legend - Sidhu Moose Wala",
+    file: "Legend - Sidhu Moose Wala.mp3"
+  },
+  {
+    name: "Trump",
+    file: "Trump.mp3"
+  },
+  {
+    name: "Tutor - Cheema Y",
+    file: "Tutor - Cheema Y.mp3"
+  }
 ];
 
-const player = new Audio();
-player.volume = 0.4;
+// Separate name so it never conflicts with the racing car
+const musicAudio = new Audio();
+musicAudio.volume = 0.4;
+musicAudio.preload = "none";
 
 let songIndex = 0;
 
-const title = document.getElementById("songTitle");
+const songTitle = document.getElementById("songTitle");
 const playButton = document.getElementById("playPause");
+const nextButton = document.getElementById("nextSong");
+const prevButton = document.getElementById("prevSong");
+const volumeSlider = document.getElementById("musicVolume");
+const muteButton = document.getElementById("muteMusic");
 
 function loadSong(index) {
   songIndex = (index + tracks.length) % tracks.length;
-  player.src = tracks[songIndex].file;
-  title.textContent = tracks[songIndex].name;
+
+  musicAudio.src = tracks[songIndex].file;
+  musicAudio.load();
+
+  songTitle.textContent = tracks[songIndex].name;
+  playButton.textContent = "▶";
 }
 
 async function playSong() {
-  if (!player.src) loadSong(songIndex);
-
   try {
-    await player.play();
+    await musicAudio.play();
     playButton.textContent = "⏸";
   } catch (error) {
-    console.error("Music playback failed:", error);
-    title.textContent = "CHECK AUDIO FILE";
+    console.error("Music playback error:", error);
+    songTitle.textContent = "AUDIO COULD NOT PLAY";
+    playButton.textContent = "▶";
   }
 }
 
 function pauseSong() {
-  player.pause();
+  musicAudio.pause();
   playButton.textContent = "▶";
 }
 
+// PLAY / PAUSE
 playButton.addEventListener("click", () => {
-  if (player.paused) playSong();
-  else pauseSong();
+  if (musicAudio.paused) {
+    playSong();
+  } else {
+    pauseSong();
+  }
 });
 
-document.getElementById("nextSong").addEventListener("click", () => {
+// NEXT SONG
+nextButton.addEventListener("click", () => {
   loadSong(songIndex + 1);
   playSong();
 });
 
-document.getElementById("prevSong").addEventListener("click", () => {
+// PREVIOUS SONG
+prevButton.addEventListener("click", () => {
   loadSong(songIndex - 1);
   playSong();
 });
 
-document.getElementById("musicVolume").addEventListener("input", (e) => {
-  player.volume = Number(e.target.value);
+// VOLUME
+volumeSlider.addEventListener("input", (event) => {
+  musicAudio.volume = Number(event.target.value);
 });
 
-document.getElementById("muteMusic").addEventListener("click", (e) => {
-  player.muted = !player.muted;
-  e.target.textContent = player.muted ? "🔇" : "🔊";
+// MUTE
+muteButton.addEventListener("click", () => {
+  musicAudio.muted = !musicAudio.muted;
+  muteButton.textContent = musicAudio.muted ? "🔇" : "🔊";
 });
 
-player.addEventListener("ended", () => {
+// AUTOMATIC NEXT TRACK
+musicAudio.addEventListener("ended", () => {
   loadSong(songIndex + 1);
   playSong();
 });
 
-loadSong(0);
-
-// START RACE button se music start
-document.getElementById("startBtn").addEventListener("click", () => {
-  if (player.paused) playSong();
+// START MUSIC WHEN START RACE IS CLICKED
+startButton.addEventListener("click", () => {
+  if (musicAudio.paused) {
+    playSong();
+  }
 });
+
+// LOAD FIRST SONG
+loadSong(0);
