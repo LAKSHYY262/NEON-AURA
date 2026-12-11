@@ -613,3 +613,77 @@ muteMusicBtn.addEventListener("click", () => {
   musicAudio.muted = !musicAudio.muted;
   muteMusicBtn.textContent = musicAudio.muted ? "🔇" : "🔊";
 });
+
+/* =================================
+   MOBILE TOUCH CONTROL SYSTEM
+================================= */
+
+const mobileControls = document.getElementById("mobileControls");
+const driveControls = mobileControls.querySelector(".drive-controls");
+const touchModeBtn = document.getElementById("touchMode");
+const keyboardModeBtn = document.getElementById("keyboardMode");
+
+let selectedControlMode = "touch";
+
+function setControlMode(mode) {
+  selectedControlMode = mode;
+
+  driveControls.style.display =
+    mode === "touch" ? "flex" : "none";
+
+  touchModeBtn.style.background =
+    mode === "touch" ? "#007caa" : "rgba(3, 12, 28, 0.88)";
+
+  keyboardModeBtn.style.background =
+    mode === "keyboard" ? "#007caa" : "rgba(3, 12, 28, 0.88)";
+
+  // Release all held controls when switching modes
+  ["arrowleft", "arrowright", "arrowup", "arrowdown", "space"]
+    .forEach(key => keys[key] = false);
+}
+
+touchModeBtn.addEventListener("click", () => {
+  setControlMode("touch");
+});
+
+keyboardModeBtn.addEventListener("click", () => {
+  setControlMode("keyboard");
+});
+
+// Hold buttons to drive
+document.querySelectorAll("#mobileControls .drive-btn")
+  .forEach(button => {
+    const key = button.dataset.key;
+
+    button.addEventListener("pointerdown", event => {
+      if (selectedControlMode !== "touch") return;
+
+      event.preventDefault();
+      keys[key] = true;
+
+      try {
+        button.setPointerCapture(event.pointerId);
+      } catch (error) {}
+    });
+
+    function releaseButton(event) {
+      event.preventDefault();
+      keys[key] = false;
+    }
+
+    button.addEventListener("pointerup", releaseButton);
+    button.addEventListener("pointercancel", releaseButton);
+    button.addEventListener("lostpointercapture", () => {
+      keys[key] = false;
+    });
+    button.addEventListener("contextmenu", event => {
+      event.preventDefault();
+    });
+  });
+
+// Touch mode by default on phones
+if (window.matchMedia("(max-width: 900px)").matches) {
+  setControlMode("touch");
+} else {
+  setControlMode("keyboard");
+}
