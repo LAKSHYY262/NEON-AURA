@@ -601,4 +601,8 @@ button:hover {
     margin-top: 5px;
   }
 }
-
+@media (max-width: 900px) and (orientation: landscape) {
+  .drive-controls {
+    bottom: 65px !important;
+  }
+}
