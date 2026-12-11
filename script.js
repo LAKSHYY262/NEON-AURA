@@ -524,3 +524,77 @@ window.addEventListener("resize", () => {
     window.innerHeight
   );
 });
+
+const tracks = [
+  { name: "TRACK 1", file: "song1.mp3" },
+  { name: "TRACK 2", file: "song2.mp3" },
+  { name: "TRACK 3", file: "song3.mp3" },
+  { name: "TRACK 4", file: "song4.mp3" }
+];
+
+const player = new Audio();
+player.volume = 0.4;
+
+let songIndex = 0;
+
+const title = document.getElementById("songTitle");
+const playButton = document.getElementById("playPause");
+
+function loadSong(index) {
+  songIndex = (index + tracks.length) % tracks.length;
+  player.src = tracks[songIndex].file;
+  title.textContent = tracks[songIndex].name;
+}
+
+async function playSong() {
+  if (!player.src) loadSong(songIndex);
+
+  try {
+    await player.play();
+    playButton.textContent = "⏸";
+  } catch (error) {
+    console.error("Music playback failed:", error);
+    title.textContent = "CHECK AUDIO FILE";
+  }
+}
+
+function pauseSong() {
+  player.pause();
+  playButton.textContent = "▶";
+}
+
+playButton.addEventListener("click", () => {
+  if (player.paused) playSong();
+  else pauseSong();
+});
+
+document.getElementById("nextSong").addEventListener("click", () => {
+  loadSong(songIndex + 1);
+  playSong();
+});
+
+document.getElementById("prevSong").addEventListener("click", () => {
+  loadSong(songIndex - 1);
+  playSong();
+});
+
+document.getElementById("musicVolume").addEventListener("input", (e) => {
+  player.volume = Number(e.target.value);
+});
+
+document.getElementById("muteMusic").addEventListener("click", (e) => {
+  player.muted = !player.muted;
+  e.target.textContent = player.muted ? "🔇" : "🔊";
+});
+
+player.addEventListener("ended", () => {
+  loadSong(songIndex + 1);
+  playSong();
+});
+
+loadSong(0);
+
+// START RACE button se music start
+document.getElementById("startBtn").addEventListener("click", () => {
+  if (player.paused) playSong();
+});
