@@ -524,3 +524,92 @@ window.addEventListener("resize", () => {
     window.innerHeight
   );
 });
+
+/* =====================================
+   NEON-AURA MUSIC PLAYER
+===================================== */
+
+const musicTracks = [
+  { name: "CEO - Cheema Y", file: "CEO - Cheema Y.mp3" },
+  { name: "Chaar Botal Vodka", file: "Chaar Botal Vodka - Yo Yo Honey Singh.mp3" },
+  { name: "Legend - Sidhu Moose Wala", file: "Legend - Sidhu Moose Wala.mp3" },
+  { name: "Trump", file: "Trump.mp3" },
+  { name: "Tutor - Cheema Y", file: "Tutor - Cheema Y.mp3" }
+];
+
+const musicAudio = new Audio();
+musicAudio.preload = "none";
+musicAudio.volume = 0.4;
+
+let currentTrack = 0;
+
+const songTitle = document.getElementById("songTitle");
+const playPauseBtn = document.getElementById("playPause");
+const nextSongBtn = document.getElementById("nextSong");
+const prevSongBtn = document.getElementById("prevSong");
+const musicVolume = document.getElementById("musicVolume");
+const muteMusicBtn = document.getElementById("muteMusic");
+
+function playTrack(index) {
+  currentTrack = (index + musicTracks.length) % musicTracks.length;
+
+  const track = musicTracks[currentTrack];
+
+  musicAudio.src = encodeURI(track.file);
+  songTitle.textContent = track.name;
+  playPauseBtn.textContent = "⏳";
+
+  musicAudio.play()
+    .then(() => {
+      playPauseBtn.textContent = "⏸";
+    })
+    .catch(() => {
+      playPauseBtn.textContent = "▶";
+      songTitle.textContent = "TAP PLAY TO RETRY";
+    });
+}
+
+playPauseBtn.addEventListener("click", () => {
+  if (musicAudio.paused) {
+    if (!musicAudio.src) {
+      playTrack(currentTrack);
+    } else {
+      musicAudio.play()
+        .then(() => {
+          playPauseBtn.textContent = "⏸";
+        })
+        .catch(() => {
+          songTitle.textContent = "TAP PLAY TO RETRY";
+        });
+    }
+  } else {
+    musicAudio.pause();
+    playPauseBtn.textContent = "▶";
+  }
+});
+
+nextSongBtn.addEventListener("click", () => {
+  playTrack(currentTrack + 1);
+});
+
+prevSongBtn.addEventListener("click", () => {
+  playTrack(currentTrack - 1);
+});
+
+musicAudio.addEventListener("ended", () => {
+  playTrack(currentTrack + 1);
+});
+
+musicAudio.addEventListener("error", () => {
+  playPauseBtn.textContent = "▶";
+  songTitle.textContent = "AUDIO COULD NOT PLAY";
+});
+
+musicVolume.addEventListener("input", () => {
+  musicAudio.volume = Number(musicVolume.value);
+});
+
+muteMusicBtn.addEventListener("click", () => {
+  musicAudio.muted = !musicAudio.muted;
+  muteMusicBtn.textContent = musicAudio.muted ? "🔇" : "🔊";
+});
