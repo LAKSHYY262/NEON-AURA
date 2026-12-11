@@ -40,22 +40,45 @@
       </div>
     </header>
 
-    <div id="menu">
-      <p class="menu-tag">WELCOME TO THE RACE</p>
-      <h2 id="message">NEON RACER</h2>
-      <p class="menu-description">
-        Dodge traffic. Rule the road.
-      </p>
+    
+<div id="menu" class="garage-menu">
+  <div class="garage-top">
+    <span class="garage-tag">NEON-AURA PRESENTS</span>
+    <h2>ULTIMATE GARAGE</h2>
+    <p>CHOOSE YOUR MACHINE</p>
+  </div>
 
-      <button id="start">START RACE</button>
+  <div class="garage-car">
+    <div class="car-glow"></div>
+    <div class="car-icon" id="garageCarIcon">🏎️</div>
+    <div class="car-name" id="garageCarName">NEON HYPER</div>
+    <div class="car-type" id="garageCarType">HYPER CLASS</div>
+  </div>
 
-      <p class="instructions">
-        ← → / A-D : STEER<br>
-        ↑ / W : ACCELERATE<br>
-        ↓ / S : BRAKE<br>
-        SPACE : NITRO BOOST
-      </p>
-    </div>
+  <div class="garage-switch">
+    <button id="prevCar">❮</button>
+    <span id="carCount">01 / 04</span>
+    <button id="nextCar">❯</button>
+  </div>
+
+  <div class="garage-colors">
+    <span>BODY COLOR</span>
+    <button class="color-option" data-color="#00eaff" style="background:#00eaff"></button>
+    <button class="color-option" data-color="#ff1744" style="background:#ff1744"></button>
+    <button class="color-option" data-color="#b000ff" style="background:#b000ff"></button>
+    <button class="color-option" data-color="#ffffff" style="background:#ffffff"></button>
+  </div>
+
+  <div class="garage-stats">
+    <div>POWER <b id="carPower">95</b><span>/100</span></div>
+    <div>SPEED <b id="carSpeed">98</b><span>/100</span></div>
+    <div>HANDLING <b id="carHandling">90</b><span>/100</span></div>
+  </div>
+
+  <button id="start">ENTER RACE ⚡</button>
+  <p class="garage-footer">MADE BY THE OG LAKSHAYDEEP</p>
+</div>
+
 
     <div id="boost-label">NITRO BOOST</div>
 
