@@ -526,10 +526,11 @@ window.addEventListener("resize", () => {
 });
 
 const tracks = [
-  { name: "TRACK 1", file: "song1.mp3" },
-  { name: "TRACK 2", file: "song2.mp3" },
-  { name: "TRACK 3", file: "song3.mp3" },
-  { name: "TRACK 4", file: "song4.mp3" }
+  { name: "CEO - Cheema Y", file: "CEO - Cheema Y.mp3" },
+  { name: "Chaar Botal Vodka", file: "Chaar Botal Vodka - Yo Yo Honey Singh.mp3" },
+  { name: "Legend - Sidhu Moose Wala", file: "Legend - Sidhu Moose Wala.mp3" },
+  { name: "Trump", file: "Trump.mp3" },
+  { name: "Tutor - Cheema Y", file: "Tutor - Cheema Y.mp3" }
 ];
 
 const player = new Audio();
