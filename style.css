@@ -373,3 +373,37 @@ button:hover {
   width: 100px;
   accent-color: #00eaff;
 }
+
+/* MOBILE MUSIC PLAYER FIX */
+@media (max-width: 600px) {
+  #neonMusicPlayer {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 340px;
+    padding: 11px 14px;
+    z-index: 20000;
+  }
+
+  #songTitle {
+    margin: 10px 0;
+    font-size: 13px;
+  }
+
+  .music-controls {
+    gap: 14px;
+  }
+
+  #neonMusicPlayer button {
+    padding: 9px 15px;
+  }
+
+  .volume-control {
+    justify-content: center;
+    margin-top: 9px;
+  }
+}
+
