@@ -458,11 +458,11 @@ function animate() {
 
     // STEERING
     if (keys.arrowleft || keys.a) {
-      player.position.x -= 0.14;
+      player.position.x -= 0.25;
     }
 
     if (keys.arrowright || keys.d) {
-      player.position.x += 0.14;
+      player.position.x += 0.25;
     }
 
     player.position.x = Math.max(
