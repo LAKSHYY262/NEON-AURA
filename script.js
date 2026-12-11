@@ -112,12 +112,14 @@ for (let i = 0; i < 22; i++) {
 }
 
 // CAR CREATION
-
 function createCar(color) {
   const car = new THREE.Group();
 
   const paint = material(color, 0.85, 0.2);
+  paint.userData.isCarPaint = true;
+
   const dark = material(0x080d18, 0.75, 0.25);
+
   const glassMat = new THREE.MeshStandardMaterial({
     color: 0x071b32,
     metalness: 0.8,
@@ -129,6 +131,7 @@ function createCar(color) {
       new THREE.BoxGeometry(w, h, d),
       mat
     );
+
     mesh.position.set(x, y, z);
     car.add(mesh);
     return mesh;
@@ -181,6 +184,7 @@ function createCar(color) {
         new THREE.CylinderGeometry(0.37, 0.37, 0.24, 24),
         dark
       );
+
       wheel.rotation.z = Math.PI / 2;
       wheel.position.set(x, 0.38, z);
       car.add(wheel);
@@ -189,6 +193,7 @@ function createCar(color) {
         new THREE.CylinderGeometry(0.18, 0.18, 0.255, 16),
         material(0x9bb7ca, 0.9, 0.18)
       );
+
       hub.rotation.z = Math.PI / 2;
       hub.position.set(x * 1.01, 0.38, z);
       car.add(hub);
@@ -205,7 +210,6 @@ function createCar(color) {
 
   return car;
 }
-
 
 // PLAYER CAR
 const player = createCar(0x00cbdc);
@@ -259,6 +263,7 @@ function createParticle() {
   );
 
   scene.add(particle);
+
   particles.push({
     mesh: particle,
     life: 0
@@ -273,6 +278,7 @@ function updateParticles(boostOn) {
   particles.forEach((p) => {
     if (boostOn && Math.random() > 0.65) {
       p.mesh.visible = true;
+
       p.mesh.position.set(
         player.position.x + (Math.random() - 0.5) * 0.9,
         0.5 + Math.random() * 0.4,
@@ -375,7 +381,7 @@ function startGame() {
     car.position.z = -25 - i * 18;
   });
 
-  message.innerText = "NEON RACER";
+  if (message) message.innerText = "NEON RACER";
   startButton.innerText = "START RACE";
   menu.style.display = "none";
 
@@ -397,7 +403,7 @@ function endGame() {
   gameEnded = true;
   running = false;
 
-  message.innerText = "RACE OVER!";
+  if (message) message.innerText = "RACE OVER!";
   startButton.innerText = "RACE AGAIN";
   menu.style.display = "block";
 
@@ -435,7 +441,7 @@ function animate() {
 
     // ACCELERATION
     if (keys.arrowup || keys.w) {
-      speed += 0.13;
+      speed += garageCars[selectedGarageCar].acceleration;
     } else {
       speed -= 0.025;
     }
@@ -453,16 +459,20 @@ function animate() {
       nitro += 0.09;
     }
 
-    speed = Math.max(0, Math.min(speed, 30));
+    speed = Math.max(
+      0,
+      Math.min(speed, garageCars[selectedGarageCar].maxSpeed)
+    );
+
     nitro = Math.max(0, Math.min(nitro, 100));
 
     // STEERING
     if (keys.arrowleft || keys.a) {
-      player.position.x -= 0.24;
+      player.position.x -= 0.24 * garageCars[selectedGarageCar].handling;
     }
 
     if (keys.arrowright || keys.d) {
-      player.position.x += 0.24;
+      player.position.x += 0.24 * garageCars[selectedGarageCar].handling;
     }
 
     player.position.x = Math.max(
@@ -706,6 +716,7 @@ document.querySelectorAll("#mobileControls .drive-btn")
     button.addEventListener("lostpointercapture", () => {
       keys[key] = false;
     });
+
     button.addEventListener("contextmenu", event => {
       event.preventDefault();
     });
@@ -717,3 +728,163 @@ if (window.matchMedia("(max-width: 900px)").matches) {
 } else {
   setControlMode("keyboard");
 }
+
+/* =========================================
+   NEON-AURA GARAGE / CAR SELECT SYSTEM
+========================================= */
+
+const garageCars = [
+  {
+    name: "NEON HYPER",
+    type: "HYPER CLASS",
+    icon: "🏎️",
+    power: 95,
+    speed: 98,
+    handlingStat: 90,
+    acceleration: 0.15,
+    maxSpeed: 34,
+    handling: 1.08,
+    scale: [1.04, 0.98, 1.08]
+  },
+  {
+    name: "STREET X",
+    type: "STREET CLASS",
+    icon: "🚘",
+    power: 82,
+    speed: 86,
+    handlingStat: 98,
+    acceleration: 0.13,
+    maxSpeed: 30,
+    handling: 1.18,
+    scale: [0.98, 1, 1]
+  },
+  {
+    name: "MUSCLE GT",
+    type: "MUSCLE CLASS",
+    icon: "🏁",
+    power: 99,
+    speed: 92,
+    handlingStat: 76,
+    acceleration: 0.17,
+    maxSpeed: 32,
+    handling: 0.88,
+    scale: [1.12, 1.04, 1.02]
+  },
+  {
+    name: "CYBER Z",
+    type: "ELECTRIC CLASS",
+    icon: "⚡",
+    power: 91,
+    speed: 96,
+    handlingStat: 94,
+    acceleration: 0.16,
+    maxSpeed: 33,
+    handling: 1.12,
+    scale: [0.96, 1.05, 1.08]
+  }
+];
+
+let selectedGarageCar = 0;
+let selectedGarageColor = 0x00cbdc;
+
+const garageCarIcon = document.getElementById("garageCarIcon");
+const garageCarName = document.getElementById("garageCarName");
+const garageCarType = document.getElementById("garageCarType");
+const garageCarCount = document.getElementById("carCount");
+const garagePower = document.getElementById("carPower");
+const garageSpeed = document.getElementById("carSpeed");
+const garageHandling = document.getElementById("carHandling");
+
+const previousCarButton = document.getElementById("prevCar");
+const nextCarButton = document.getElementById("nextCar");
+
+function applyGarageCar() {
+  const carData = garageCars[selectedGarageCar];
+
+  if (garageCarIcon) garageCarIcon.textContent = carData.icon;
+  if (garageCarName) garageCarName.textContent = carData.name;
+  if (garageCarType) garageCarType.textContent = carData.type;
+
+  if (garageCarCount) {
+    garageCarCount.textContent =
+      String(selectedGarageCar + 1).padStart(2, "0") + " / 04";
+  }
+
+  if (garagePower) garagePower.textContent = carData.power;
+  if (garageSpeed) garageSpeed.textContent = carData.speed;
+
+  if (garageHandling) {
+    garageHandling.textContent = carData.handlingStat;
+  }
+
+  // Change selected car paint and underglow
+  player.traverse((object) => {
+    if (
+      object.isMesh &&
+      object.material &&
+      object.material.userData &&
+      object.material.userData.isCarPaint
+    ) {
+      object.material.color.setHex(selectedGarageColor);
+    }
+
+    if (object.isPointLight) {
+      object.color.setHex(selectedGarageColor);
+    }
+  });
+
+  // Different car proportions
+  player.scale.set(
+    carData.scale[0],
+    carData.scale[1],
+    carData.scale[2]
+  );
+
+  document.querySelectorAll(".color-option").forEach((button) => {
+    const buttonColor = button.dataset.color || "";
+
+    const active =
+      buttonColor.toLowerCase() ===
+      "#" + selectedGarageColor.toString(16).padStart(6, "0");
+
+    button.style.outline = active ? "2px solid white" : "none";
+    button.style.outlineOffset = "3px";
+  });
+}
+
+// PREVIOUS CAR
+if (previousCarButton) {
+  previousCarButton.addEventListener("click", () => {
+    selectedGarageCar =
+      (selectedGarageCar - 1 + garageCars.length) % garageCars.length;
+
+    applyGarageCar();
+  });
+}
+
+// NEXT CAR
+if (nextCarButton) {
+  nextCarButton.addEventListener("click", () => {
+    selectedGarageCar =
+      (selectedGarageCar + 1) % garageCars.length;
+
+    applyGarageCar();
+  });
+}
+
+// COLOUR SELECT
+document.querySelectorAll(".color-option").forEach((button) => {
+  button.addEventListener("click", () => {
+    const colorText = button.dataset.color;
+
+    if (!colorText) return;
+
+    selectedGarageColor =
+      Number.parseInt(colorText.replace("#", ""), 16);
+
+    applyGarageCar();
+  });
+});
+
+// DEFAULT GARAGE CAR
+applyGarageCar();
