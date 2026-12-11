@@ -367,6 +367,7 @@ const message = document.getElementById("message");
 
 startButton.addEventListener("click", startGame);
 
+
 function startGame() {
   speed = 0;
   score = 0;
@@ -375,6 +376,7 @@ function startGame() {
   gameEnded = false;
 
   player.position.set(0, 0, 5);
+  player.rotation.set(0, 0, 0);
 
   traffic.forEach((car, i) => {
     car.position.x = [-4, 0, 4][i % 3];
@@ -382,11 +384,27 @@ function startGame() {
   });
 
   if (message) message.innerText = "NEON RACER";
-  startButton.innerText = "START RACE";
-  menu.style.display = "none";
+  if (startButton) startButton.innerText = "START RACE";
+  if (menu) menu.style.display = "none";
 
-  document.getElementById("boost-label").classList.remove("active");
+  const boostLabel = document.getElementById("boost-label");
+  if (boostLabel) boostLabel.classList.remove("active");
 }
+
+function endGame() {
+  if (gameEnded) return;
+
+  gameEnded = true;
+  running = false;
+
+  if (message) message.innerText = "RACE OVER!";
+  if (startButton) startButton.innerText = "RACE AGAIN";
+  if (menu) menu.style.display = "block";
+
+  const boostLabel = document.getElementById("boost-label");
+  if (boostLabel) boostLabel.classList.remove("active");
+}
+
 
 // COLLISION
 function checkCollision(a, b) {
