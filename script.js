@@ -112,70 +112,100 @@ for (let i = 0; i < 22; i++) {
 }
 
 // CAR CREATION
+
 function createCar(color) {
   const car = new THREE.Group();
 
-  // MAIN BODY
-  const body = new THREE.Mesh(
-    new THREE.BoxGeometry(1.7, 0.65, 3.2),
-    material(color, 0.75, 0.22)
-  );
+  const paint = material(color, 0.85, 0.2);
+  const dark = material(0x080d18, 0.75, 0.25);
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0x071b32,
+    metalness: 0.8,
+    roughness: 0.12
+  });
 
-  body.position.y = 0.65;
-  car.add(body);
+  function part(w, h, d, mat, x, y, z) {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(w, h, d),
+      mat
+    );
+    mesh.position.set(x, y, z);
+    car.add(mesh);
+    return mesh;
+  }
 
-  // CABIN
-  const cabin = new THREE.Mesh(
-    new THREE.BoxGeometry(1.25, 0.65, 1.5),
-    material(0x101b31, 0.8, 0.15)
-  );
+  // LOW SPORTS CAR BODY
+  part(1.85, 0.55, 3.35, paint, 0, 0.62, 0);
+  part(1.65, 0.25, 1.0, paint, 0, 0.88, -1.05);
+  part(1.7, 0.2, 0.8, dark, 0, 0.52, 1.65);
 
-  cabin.position.set(0, 1.22, -0.2);
-  car.add(cabin);
+  // PREMIUM CABIN
+  part(1.3, 0.65, 1.55, glassMat, 0, 1.17, -0.15);
+  part(1.38, 0.09, 1.65, paint, 0, 1.48, -0.15);
 
-  // WINDSCREEN
-  const glass = new THREE.Mesh(
-    new THREE.BoxGeometry(1.05, 0.4, 0.08),
-    new THREE.MeshBasicMaterial({ color: 0x00bfff })
-  );
+  // FRONT WINDSCREEN
+  part(1.15, 0.42, 0.06, glassMat, 0, 1.22, -0.96);
 
-  glass.position.set(0, 1.25, -0.98);
-  car.add(glass);
+  // SIDE WINDOWS
+  for (let x of [-0.67, 0.67]) {
+    part(0.06, 0.38, 1.05, glassMat, x, 1.2, -0.15);
+  }
 
-  // WHEELS
-  for (let x of [-0.9, 0.9]) {
-    for (let z of [-1, 1]) {
+  // SPORT SPOILER
+  part(1.7, 0.09, 0.3, dark, 0, 1.22, 1.35);
+  part(0.12, 0.28, 0.12, dark, -0.58, 1.08, 1.35);
+  part(0.12, 0.28, 0.12, dark, 0.58, 1.08, 1.35);
+
+  // FRONT AND REAR LIGHTS
+  for (let x of [-0.62, 0.62]) {
+    part(0.4, 0.13, 0.07,
+      new THREE.MeshBasicMaterial({ color: 0x8ffaff }),
+      x, 0.72, -1.7
+    );
+
+    part(0.38, 0.12, 0.07,
+      new THREE.MeshBasicMaterial({ color: 0xff174f }),
+      x, 0.72, 1.7
+    );
+  }
+
+  // SIDE SKIRTS
+  for (let x of [-0.91, 0.91]) {
+    part(0.12, 0.18, 2.3, dark, x, 0.42, 0);
+  }
+
+  // WHEELS WITH ALLOY HUBS
+  for (let x of [-0.96, 0.96]) {
+    for (let z of [-1.05, 1.05]) {
       const wheel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.36, 0.36, 0.22, 20),
-        material(0x080808)
+        new THREE.CylinderGeometry(0.37, 0.37, 0.24, 24),
+        dark
       );
-
       wheel.rotation.z = Math.PI / 2;
       wheel.position.set(x, 0.38, z);
       car.add(wheel);
+
+      const hub = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.18, 0.255, 16),
+        material(0x9bb7ca, 0.9, 0.18)
+      );
+      hub.rotation.z = Math.PI / 2;
+      hub.position.set(x * 1.01, 0.38, z);
+      car.add(hub);
     }
   }
 
-  // HEADLIGHTS
-  for (let x of [-0.55, 0.55]) {
-    const headlight = new THREE.Mesh(
-      new THREE.BoxGeometry(0.35, 0.12, 0.08),
-      new THREE.MeshBasicMaterial({
-        color: 0x9ffaff
-      })
-    );
+  // FRONT GRILLE
+  part(0.75, 0.18, 0.06, dark, 0, 0.48, -1.72);
 
-    headlight.position.set(x, 0.72, -1.63);
-    car.add(headlight);
-  }
-
-  // UNDERGLOW
-  const glow = new THREE.PointLight(color, 1.8, 5);
-  glow.position.set(0, 0.1, 0);
+  // NEON UNDERGLOW
+  const glow = new THREE.PointLight(color, 2.5, 6);
+  glow.position.set(0, 0.12, 0);
   car.add(glow);
 
   return car;
 }
+
 
 // PLAYER CAR
 const player = createCar(0x00cbdc);
