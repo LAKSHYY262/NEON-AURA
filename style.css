@@ -407,3 +407,198 @@ button:hover {
   }
 }
 
+/* =================================
+   MOBILE RACING CONTROLS
+================================= */
+
+#mobileControls {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  font-family: Arial, sans-serif;
+}
+
+.control-mode {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+#mobileControls button {
+  margin: 0;
+  color: white;
+  background: rgba(3, 12, 28, 0.88);
+  border: 1px solid #00eaff;
+  box-shadow: 0 0 12px rgba(0, 234, 255, 0.3);
+  font-family: Arial, sans-serif;
+  letter-spacing: 1px;
+  touch-action: none;
+  user-select: none;
+}
+
+#mobileControls .drive-controls {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 18px;
+}
+
+.steering,
+.pedals {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: auto;
+}
+
+#mobileControls .drive-btn {
+  min-width: 58px;
+  min-height: 55px;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+#mobileControls .accelerate-btn {
+  background: rgba(0, 190, 130, 0.8);
+  border-color: #00ffae;
+}
+
+#mobileControls .nitro-btn {
+  background: rgba(0, 130, 255, 0.8);
+}
+
+#mobileControls .brake-btn {
+  background: rgba(220, 40, 70, 0.8);
+  border-color: #ff526d;
+}
+
+#mobileControls button:active {
+  transform: scale(0.94);
+  filter: brightness(1.5);
+}
+
+#rotateNotice {
+  display: none;
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  #rotateNotice {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 50000;
+    background: #03050d;
+    color: #00eaff;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    font-family: 'Orbitron', Arial, sans-serif;
+  }
+
+  #rotateNotice h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  #rotateNotice p {
+    color: white;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  #rotateNotice span {
+    margin-top: 25px;
+    color: #e879ff;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  #mobileControls {
+    display: block;
+  }
+
+  #hud {
+    top: 5px;
+  }
+
+  #hud h1 {
+    font-size: 15px;
+  }
+
+  .creator,
+  .tagline {
+    display: none;
+  }
+
+  .stats {
+    top: 48px;
+    right: 8px;
+    width: 85px;
+    gap: 5px;
+  }
+
+  .stat-card {
+    padding: 6px;
+  }
+
+  .stat-card b {
+    font-size: 14px;
+  }
+
+  .stat-label {
+    font-size: 7px;
+    margin-bottom: 3px;
+  }
+
+  #menu {
+    width: 280px;
+    padding: 12px;
+    top: 50%;
+  }
+
+  #menu h2 {
+    font-size: 20px;
+  }
+
+  .instructions {
+    display: none;
+  }
+
+  #neonMusicPlayer {
+    top: 8px;
+    left: 8px;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    width: 175px;
+    padding: 8px;
+  }
+
+  #songTitle {
+    font-size: 10px;
+    margin: 7px 0;
+  }
+
+  #neonMusicPlayer button {
+    padding: 5px 8px;
+  }
+
+  .volume-control {
+    margin-top: 5px;
+  }
+}
+
